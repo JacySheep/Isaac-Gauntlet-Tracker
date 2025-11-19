@@ -42,19 +42,34 @@ public class GauntletTracker extends JFrame{
             public void actionPerformed(ActionEvent e) {
                 if(e.getActionCommand().equals("generate"))
                 {
-                    if(streak >= characterNames.length) return; // Make sure it doesn't loop infinitely if the streak is long enough
-
-                    Random rand = new Random();
-                    int randNum = 0;
-                    do // Generate random number until it is valid
+                    boolean canGen = false;
+                    for(JCheckBox c : characterCheckBoxes)
                     {
-                        randNum = rand.nextInt(0, characterCheckBoxes.length);
-                        if(characterCheckBoxes[randNum].isSelected()) break;
-                    } while(true);
+                        if(c.isSelected())
+                        {
+                            canGen = true;
+                            break;
+                        } 
+                    }
 
-                    characterCheckBoxes[randNum].setSelected(false);
-                    streak++;
-                    JOptionPane.showMessageDialog(null, characterNames[randNum] + " " + streak);
+                    if(canGen) // Only generate a new character if any checkboxes are selected
+                    {
+                        Random rand = new Random();
+                        int randNum = 0;
+                        do // Generate random number until it is valid
+                        {
+                            randNum = rand.nextInt(0, characterCheckBoxes.length);
+                            if(characterCheckBoxes[randNum].isSelected()) break;
+                        } while(true);
+
+                        characterCheckBoxes[randNum].setSelected(false);
+                        streak++;
+                        JOptionPane.showMessageDialog(null, characterNames[randNum] + " " + streak);
+                    }
+                    else
+                    {
+                        JOptionPane.showMessageDialog(null, "No more characters left " + streak);
+                    }
                 }
             }
         };
